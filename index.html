@@ -1,0 +1,114 @@
+<!-- File: index.html -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Symbiotic Restaking Quiz — Learn & Earn</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app" id="app">
+    <header class="header">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">⚛️</div>
+        <div>
+          <h1>Symbiotic Restaking Quiz</h1>
+          <p class="subtitle">Learn restaking, vaults, collateral, APY & more — fast.</p>
+        </div>
+      </div>
+      <div class="controls">
+        <label for="difficulty-select" class="sr-only">Select difficulty</label>
+        <select id="difficulty-select" aria-label="Select difficulty">
+          <option value="beginner">Beginner</option>
+          <option value="intermediate">Intermediate</option>
+          <option value="advanced">Advanced</option>
+        </select>
+        <button id="start-btn" class="btn btn-primary">Start Quiz</button>
+      </div>
+    </header>
+
+    <section class="card-container" aria-live="polite">
+      <!-- Landing / intro -->
+      <div id="intro" class="card">
+        <h2>Welcome to the Symbiotic Restaking Quiz</h2>
+        <p>Test your knowledge about Symbiotic's restaking ecosystem, blockchain basics, and platform features. Choose a difficulty and press <strong>Start Quiz</strong>.</p>
+        <ul>
+          <li>20+ curated questions</li>
+          <li>30s per question</li>
+          <li>Leaderboard stored locally</li>
+        </ul>
+        <div class="center">
+          <button id="start-btn-2" class="btn btn-primary">Start Quiz</button>
+          <button id="learn-more-btn" class="btn btn-ghost">Learn More</button>
+        </div>
+      </div>
+
+      <!-- Quiz card -->
+      <div id="quiz" class="card hidden">
+        <div class="quiz-top">
+          <div class="progress">
+            <div id="progress-bar" class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100"></div>
+          </div>
+          <div class="timer" id="timer" aria-live="polite">30s</div>
+        </div>
+
+        <div id="question-card" class="question-card" tabindex="0">
+          <h3 id="question-text">Question text</h3>
+          <div id="answers" class="answers" role="list"></div>
+        </div>
+
+        <div class="quiz-bottom">
+          <div id="feedback" class="feedback" aria-live="assertive"></div>
+          <div class="nav">
+            <button id="next-btn" class="btn" disabled>Next Question</button>
+            <button id="restart-btn" class="btn btn-ghost">Restart</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Summary / result card -->
+      <div id="summary" class="card hidden">
+        <h2>Quiz Complete</h2>
+        <p id="result-summary">You scored X / Y</p>
+        <div class="summary-stats">
+          <div id="animated-score" class="big-score">0</div>
+          <div id="performance-text"></div>
+        </div>
+        <div class="center">
+          <input id="player-name" placeholder="Your name for leaderboard" aria-label="Your name for leaderboard">
+          <button id="save-score-btn" class="btn btn-primary">Save Score</button>
+          <button id="copy-btn" class="btn">Copy Summary</button>
+        </div>
+        <div class="center small">
+          <button id="play-again" class="btn btn-ghost">Play Again</button>
+        </div>
+
+        <div class="leaderboard card small" id="leaderboard">
+          <h3>Leaderboard</h3>
+          <ol id="leaders"></ol>
+        </div>
+      </div>
+
+      <!-- Learn More -->
+      <div id="learn" class="card hidden">
+        <h2>Learn More</h2>
+        <p id="explanations-text">Click any completed question's explanation or use the links below to read Symbiotic docs.</p>
+        <ul class="docs">
+          <li><a href="#" target="_blank">Symbiotic Docs — Restaking (placeholder)</a></li>
+          <li><a href="#" target="_blank">Symbiotic Docs — Vaults & Collateral (placeholder)</a></li>
+        </ul>
+        <div class="center">
+          <button id="back-to-start" class="btn">Back</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <small>Built for @symbioticfi • Dark neon theme • Accessible & responsive</small>
+    </footer>
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
